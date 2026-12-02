@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hardzone RJ - Manutenção, montagem, limpeza e formatação de computadores. Solicite seu orçamento!">
+    <title>Hardzone RJ | Soluções em Informática</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #080b12;
+            color: #fff;
+        }
+
+        :root {
+            --blue: #087cff;
+            --light-blue: #35a5ff;
+            --dark: #101725;
+            --gray: #aab4c4;
+        }
+
+        header {
+            background: rgba(8, 11, 18, 0.96);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #17243a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--blue);
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: var(--light-blue);
+        }
+
+        .hero {
+            min-height: 570px;
+            padding: 100px 8%;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(ellipse at 80% 50%, #07346a 0%, transparent 55%),
+                linear-gradient(120deg, #080b12, #101b30);
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .tag {
+            color: var(--light-blue);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            margin: 22px 0;
+            line-height: 1.1;
+        }
+
+        h1 span {
+            color: var(--blue);
+        }
+
+        .hero p {
+            color: var(--gray);
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 580px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0061d2;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--blue);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: var(--blue);
+        }
+
+        section {
+            padding: 85px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .section-title h2 span {
+            color: var(--blue);
+        }
+
+        .section-title p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .services {
+            background: #0c111d;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .service-card {
+            background: var(--dark);
+            border: 1px solid #1b2b45;
+            border-radius: 12px;
+            padding: 30px 25px;
+            transition: .3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--blue);
+        }
+
+        .service-icon {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .about h2 span {
+            color: var(--blue);
+        }
+
+        .about p {
+            color: var(--gray);
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .about-box {
+            background: linear-gradient(145deg, #102c50, #101725);
+            border: 1px solid #17477d;
+            border-radius: 15px;
+            padding: 45px;
+            text-align: center;
+        }
+
+        .about-box .symbol {
+            font-size: 75px;
+            margin-bottom: 15px;
+        }
+
+        .about-box h3 {
+            font-size: 25px;
+            color: var(--light-blue);
+        }
+
+        .contact {
+            background: #0c111d;
+            text-align: center;
+        }
+
+        .contact p {
+            color: var(--gray);
+            margin: 15px 0 25px;
+            line-height: 1.7;
+        }
+
+        footer {
+            padding: 30px 8%;
+            text-align: center;
+            background: #06090f;
+            border-top: 1px solid #17243a;
+        }
+
+        footer p {
+            color: var(--gray);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #25d366;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 5px 20px #0008;
+            z-index: 99;
+            transition: .3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 75px 7%;
+            }
+
+            section {
+                padding: 65px 7%;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .about-box {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">HARDZONE<span> RJ</span></div>
+
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-content">
+                <span class="tag">Tecnologia e suporte especializado</span>
+
+                <h1>
+                    Seu computador em boas mãos com a
+                    <span>Hardzone RJ.</span>
+                </h1>
+
+                <p>
+                    Soluções em informática para você.
+                    Trabalhamos com manutenção, limpeza, formatação,
+                    montagem e suporte técnico para computadores.
+                </p>
+
+                <div class="buttons">
+                    <a class="btn btn-primary"
+                       href="https://wa.me/5521974087565?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento."
+                       target="_blank">
+                        Solicitar orçamento
+                    </a>
+
+                    <a class="btn btn-outline"
+                       href="https://www.instagram.com/hardzone_rj/"
+                       target="_blank">
+                        Instagram
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="services" id="servicos">
+            <div class="section-title">
+                <h2>Nossos <span>Serviços</span></h2>
+                <p>Conheça algumas das soluções oferecidas pela Hardzone RJ.</p>
+            </div>
+
+            <div class="service-grid">
+
+                <div class="service-card">
+                    <div class="service-icon">🖥️</div>
+                    <h3>Manutenção</h3>
+                    <p>
+                        Diagnóstico e manutenção de computadores
+                        para identificar e solucionar problemas.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🧹</div>
+                    <h3>Limpeza</h3>
+                    <p>
+                        Limpeza interna e externa dos equipamentos,
+                        ajudando na conservação dos componentes.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">⚙️</div>
+                    <h3>Formatação</h3>
+                    <p>
+                        Formatação e configuração do sistema
+                        operacional, conforme a necessidade do cliente.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Troca de peças</h3>
+                    <p>
+                        Substituição e instalação de componentes
+                        para melhorar ou recuperar o equipamento.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎮</div>
+                    <h3>Montagem de PCs</h3>
+                    <p>
+                        Montagem e configuração de computadores
+                        de acordo com as necessidades do cliente.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>Suporte técnico</h3>
+                    <p>
+                        Orientação e assistência para resolver
+                        dificuldades relacionadas à informática.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="about" id="sobre">
+            <div>
+                <span class="tag">Conheça nosso trabalho</span>
+
+                <h2>Sobre a <span>Hardzone RJ</span></h2>
+
+                <p>
+                    A Hardzone RJ atua na área de informática,
+                    oferecendo serviços de manutenção e suporte
+                    técnico para computadores.
+                </p>
+
+                <p>
+                    Nosso objetivo é ajudar clientes a manter
+                    seus equipamentos funcionando corretamente,
+                    oferecendo soluções de acordo com cada necessidade.
+                </p>
+
+                <p>
+                    Entre em contato para conhecer os serviços
+                    e solicitar um orçamento.
+                </p>
+            </div>
+
+            <div class="about-box">
+                <div class="symbol">🖥️</div>
+                <h3>HARDZONE RJ</h3>
+                <p>Tecnologia, cuidado e soluções em informática.</p>
+            </div>
+        </section>
+
+        <section class="contact" id="contato">
+            <div class="section-title">
+                <h2>Entre em <span>Contato</span></h2>
+
+                <p>
+                    Precisa de manutenção ou suporte para seu computador?
+                    Fale com a Hardzone RJ!
+                </p>
+
+                <div class="buttons" style="justify-content:center;">
+                    <a class="btn btn-primary"
+                       href="https://wa.me/5521974087565"
+                       target="_blank">
+                        Conversar pelo WhatsApp
+                    </a>
+
+                    <a class="btn btn-outline"
+                       href="https://www.instagram.com/hardzone_rj/"
+                       target="_blank">
+                        Acessar Instagram
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            © 2026 Hardzone RJ - Todos os direitos reservados.<br>
+            Soluções em informática e suporte técnico.
+        </p>
+    </footer>
+
+    <a class="whatsapp-float"
+       href="https://wa.me/5521974087565"
+       target="_blank"
+       aria-label="Falar pelo WhatsApp">
+        ☎
+    </a>
+
+</body>
+</html>
